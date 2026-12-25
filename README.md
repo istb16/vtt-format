@@ -18,7 +18,7 @@ VTT（Web Video Text Tracks）形式の字幕テキストを、読みやすい�
 | -------------- | ---------------------------------------------------------------------------- |
 | フレームワーク | [Svelte 5](https://svelte.dev/) / [SvelteKit 3](https://svelte.dev/docs/kit) |
 | ビルドツール   | [Vite 8](https://vitejs.dev/)                                                |
-| 言語           | TypeScript 6                                                                 |
+| 言語           | TypeScript 7（ESLint だけ 6）                                                |
 | Linter         | ESLint 10 + typescript-eslint 8                                              |
 | Formatter      | Prettier 3                                                                   |
 | テスト         | Vitest 5                                                                     |
