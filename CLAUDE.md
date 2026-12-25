@@ -17,11 +17,9 @@ npm test             # Vitest でテスト実行
 
 型チェック・テスト・Lint・ビルドが品質確認の主な手段。
 
-TypeScript は 6.0 系に据え置き（Dependabot でも `>=6.1` を無視。typescript-eslint の peer が `<6.1.0` のため）。以下が TS 7 に対応したら上げる:
+型の確かめ（`npm run check`）は TypeScript 7.1 で行う。`typescript-eslint` 8.x が `typescript <6.1.0` しか受け付けないため、`typescript` は 6.0 系を残し、7 系は `@typescript/native` という別名で並べて入れている（`svelte-check --tsgo` が 7 系を使う）。`.svelte` は `@sveltejs/ts-content-mapper` が読む（`tsconfig.json` の `contentMappers`）。
 
-- `@sveltejs/kit` 3.x — peerDependencies が `typescript: ^6.0.0`。`svelte-kit sync` が TS の JS API（`ts.readConfigFile` 等）を使うため、JS API を持たない TS 7 では動かない
-- `svelte-check` 4.x — peerDependencies が `typescript: ^5.0.0 || ^6.0.0`（TS の言語サービス API に依存）
-- `typescript-eslint` 8.x — peerDependencies が `typescript: >=4.8.4 <6.1.0`（TS の JS API に依存）
+`typescript-eslint` の peerDependencies が 7 系を含んだら（`npm view typescript-eslint peerDependencies`）、`typescript` を 7 系に上げ、`@typescript/native`と `--tsgo` と、Dependabot の `typescript >=6.1` の除外を外す。
 
 ## アーキテクチャ
 
